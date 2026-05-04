@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshar — Learn Hindi the Fun Way!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- LOGIN -->
+  <div id="screen-login" class="screen active">
+    <div class="login-bg">
+      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+      <div class="floating-letter fl1">क</div><div class="floating-letter fl2">ख</div>
+      <div class="floating-letter fl3">ग</div><div class="floating-letter fl4">अ</div>
+      <div class="floating-letter fl5">म</div>
+    </div>
+    <div class="login-box">
+      <div class="mascot-wrap"><div class="mascot" id="mascot-login"></div></div>
+      <div class="logo-text">अक्षर</div>
+      <div class="logo-sub">Learn Hindi the Fun Way! 🎉</div>
+      <div class="login-tabs">
+        <button class="tab-btn active" id="tab-s" onclick="switchTab('student')">🎒 I'm a Student</button>
+        <button class="tab-btn" id="tab-t" onclick="switchTab('tutor')">📋 I'm the Tutor</button>
+      </div>
+      <div id="panel-student">
+        <input type="text" id="student-name" placeholder="What's your name? 😊" class="inp"/>
+        <input type="text" id="student-code" placeholder="Class code from teacher" class="inp"/>
+        <button class="btn-main" onclick="studentLogin()">Let's Go! 🚀</button>
+      </div>
+      <div id="panel-tutor" style="display:none">
+        <input type="password" id="tutor-pass" placeholder="Tutor password" class="inp"/>
+        <button class="btn-main" onclick="tutorLogin()">Open Dashboard →</button>
+      </div>
+      <div id="login-error" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- STUDENT HOME -->
+  <div id="screen-home" class="screen">
+    <div class="top-bar">
+      <div class="player-chip">
+        <div class="avatar" id="home-avatar">A</div>
+        <div class="player-meta">
+          <div class="player-name" id="home-name">Aryan</div>
+          <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="top-pills">
+        <div class="pill gold">⭐ <span id="xp-val">0</span></div>
+        <div class="pill orange">🔥 <span id="streak-val">0</span></div>
+      </div>
+    </div>
+    <div class="home-hero">
+      <div class="hero-mascot-wrap"><div class="mascot small" id="home-mascot"></div></div>
+      <div>
+        <div class="greeting" id="home-greeting">Namaste! 🙏</div>
+        <div class="greeting-sub">Ready to learn Hindi today?</div>
+      </div>
+    </div>
+    <div class="sec-label">Pick an activity</div>
+    <div class="modules-grid">
+      <div class="mod-card col-orange" onclick="startModule('trace')">
+        <div class="mod-emoji">✍️</div>
+        <div class="mod-name">Trace Letters</div>
+        <div class="mod-desc">Draw Devanagari!</div>
+        <div class="mod-prog-wrap"><div class="mod-prog-fill" id="mp-trace" style="width:0%"></div></div>
+      </div>
+      <div class="mod-card col-purple" onclick="startModule('sound')">
+        <div class="mod-emoji">🎵</div>
+        <div class="mod-name">Sound Match</div>
+        <div class="mod-desc">Hear it, find it!</div>
+        <div class="mod-prog-wrap"><div class="mod-prog-fill" id="mp-sound" style="width:0%"></div></div>
+      </div>
+      <div class="mod-card col-green" onclick="startModule('flash')">
+        <div class="mod-emoji">🃏</div>
+        <div class="mod-name">Flashcards</div>
+        <div class="mod-desc">Flip and learn!</div>
+        <div class="mod-prog-wrap"><div class="mod-prog-fill" id="mp-flash" style="width:0%"></div></div>
+      </div>
+      <div class="mod-card col-blue" onclick="startModule('quiz')">
+        <div class="mod-emoji">🧠</div>
+        <div class="mod-name">Quick Quiz</div>
+        <div class="mod-desc">Test yourself!</div>
+        <div class="mod-prog-wrap"><div class="mod-prog-fill" id="mp-quiz" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sec-label">Your badges</div>
+    <div class="badges-row" id="badges-row">
+      <div class="badge locked">🏅<div class="badge-name">First Namaste</div></div>
+      <div class="badge locked">✍️<div class="badge-name">Trace Hero</div></div>
+      <div class="badge locked">🎵<div class="badge-name">Sound Star</div></div>
+      <div class="badge locked">📖<div class="badge-name">Word Wizard</div></div>
+      <div class="badge locked">🏆<div class="badge-name">Quiz Champ</div></div>
+    </div>
+    <button class="btn-logout" onclick="logout()">← Switch user</button>
+  </div>
+
+  <!-- TRACE MODULE -->
+  <div id="screen-trace" class="screen">
+    <div class="mod-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="mod-header-title">✍️ Trace Letters</div>
+      <div class="xp-badge">+10 XP</div>
+    </div>
+    <div class="trace-container">
+      <div class="letter-nav">
+        <button class="nav-btn" onclick="prevLetter()" id="prev-btn">‹</button>
+        <div class="letter-info">
+          <div class="ltr-count" id="ltr-count">1 of 12</div>
+          <div class="big-letter" id="big-letter">क</div>
+          <div class="ltr-roman" id="ltr-roman">ka — like 'k' in kite</div>
+        </div>
+        <button class="nav-btn" onclick="nextLetter()" id="next-btn">›</button>
+      </div>
+      <div class="canvas-container">
+        <canvas id="trace-canvas" width="280" height="280"></canvas>
+        <div class="guide-overlay" id="guide-overlay">क</div>
+      </div>
+      <div class="canvas-hint">Trace the letter above with your finger or mouse</div>
+      <div class="trace-btn-row">
+        <button class="btn-clear" onclick="clearCanvas()">🗑 Clear</button>
+        <button class="btn-check" onclick="checkTrace()">Check ✓</button>
+      </div>
+      <div class="trace-result" id="trace-result"></div>
+    </div>
+  </div>
+
+  <!-- SOUND MODULE -->
+  <div id="screen-sound" class="screen">
+    <div class="mod-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="mod-header-title">🎵 Sound Match</div>
+      <div class="xp-badge">+15 XP</div>
+    </div>
+    <div class="sound-container">
+      <div class="sound-top">
+        <div class="sound-score-pill">Score: <b id="sound-score">0</b></div>
+        <div class="sound-q-pill">Q <span id="sound-qn">1</span>/8</div>
+      </div>
+      <div class="sound-mascot-bubble">
+        <div class="mascot tiny" id="sound-mascot"></div>
+        <div class="speech-bubble">What did Munna say?</div>
+      </div>
+      <button class="play-btn" id="play-btn" onclick="playSound()">
+        <div class="play-circle">▶</div>
+        <div class="play-label">Tap to hear!</div>
+      </button>
+      <div class="sound-word-shown" id="sound-word-shown"></div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="sound-feedback" id="sound-feedback"></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARD MODULE -->
+  <div id="screen-flash" class="screen">
+    <div class="mod-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="mod-header-title">🃏 Flashcards</div>
+      <div class="xp-badge">+5 XP</div>
+    </div>
+    <div class="flash-container">
+      <div class="flash-top">
+        <div class="flash-count" id="flash-count">Card 1 of 8</div>
+        <div class="flash-known-pill">✓ <span id="flash-known">0</span> known</div>
+      </div>
+      <div class="card-scene" onclick="flipCard()">
+        <div class="card-3d" id="card-3d">
+          <div class="card-face front">
+            <div class="card-hindi" id="card-hindi">नमस्ते</div>
+            <div class="card-tap">Tap to flip! 👆</div>
+          </div>
+          <div class="card-face back">
+            <div class="card-big-emoji" id="card-emoji">🙏</div>
+            <div class="card-meaning" id="card-meaning">Namaste</div>
+            <div class="card-english" id="card-english">Hello / Goodbye</div>
+          </div>
+        </div>
+      </div>
+      <div class="flash-action-row" id="flash-action-row" style="display:none">
+        <button class="btn-again" onclick="cardAgain()">🔄 Again</button>
+        <button class="btn-knew" onclick="cardKnew()">⭐ I knew it!</button>
+      </div>
+      <div class="flash-hint" id="flash-hint">Tap the card to flip it</div>
+    </div>
+  </div>
+
+  <!-- QUIZ MODULE -->
+  <div id="screen-quiz" class="screen">
+    <div class="mod-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="mod-header-title">🧠 Quick Quiz</div>
+      <div class="xp-badge">+20 XP</div>
+    </div>
+    <div class="quiz-container">
+      <div class="quiz-prog-row">
+        <div class="quiz-prog-track"><div class="quiz-prog-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+        <div class="quiz-count" id="quiz-count">1/8</div>
+      </div>
+      <div class="quiz-q" id="quiz-q">What does नमस्ते mean?</div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-fb" id="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION -->
+  <div id="celebration" class="celebration" style="display:none">
+    <div class="confetti" id="confetti"></div>
+    <div class="celeb-box">
+      <div class="mascot celebrate" id="celeb-mascot"></div>
+      <div class="celeb-title" id="celeb-title">Bahut Achha! 🎉</div>
+      <div class="celeb-xp" id="celeb-xp">+10 XP earned!</div>
+      <button class="btn-main" onclick="closeCeleb()">Keep going! →</button>
+    </div>
+  </div>
+
+  <!-- TUTOR DASHBOARD -->
+  <div id="screen-dashboard" class="screen">
+    <div class="dash-top">
+      <div class="dash-brand">अक्षर <span>Dashboard</span></div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+    <div class="dash-stats-row" id="dash-stats"></div>
+    <div class="sec-label" style="padding:0 1rem">All students</div>
+    <div class="dash-table-wrap">
+      <table class="dash-table" id="dash-table">
+        <thead>
+          <tr><th>Student</th><th>XP</th><th>Streak</th><th>Trace</th><th>Sound</th><th>Flash</th><th>Quiz</th><th>Last seen</th></tr>
+        </thead>
+        <tbody id="dash-body"></tbody>
+      </table>
+    </div>
+    <div class="sec-label" style="padding:0 1rem;margin-top:1rem">Add / manage students</div>
+    <div class="dash-add-box">
+      <input type="text" id="new-student-name" placeholder="Student name" class="inp"/>
+      <input type="text" id="new-student-code" placeholder="Class code (e.g. AKSHAR2024)" class="inp"/>
+      <button class="btn-main small" onclick="addStudent()">Add Student</button>
+    </div>
+    <div id="dash-msg" class="err-msg" style="margin:0 1rem"></div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
